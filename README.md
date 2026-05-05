@@ -2,9 +2,9 @@
 
 A React-based authentication application using the FreeAPI Authentication Module.
 
-**Live Demo:** 
+**Live Demo:** https://auth-app-olive-ten.vercel.app/
 
-**GitHub Repo:** 
+**GitHub Repo:** https://github.com/tilak9606/auth-app
 
 ---
 
@@ -48,7 +48,7 @@ Base URL: `https://api.freeapi.app`
 ### Getting Started
 
 ```bash
-git clone 
+git clone git@github.com:tilak9606/auth-app.git
 cd auth-app
 npm install
 npm run dev
