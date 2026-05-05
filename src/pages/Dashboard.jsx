@@ -40,7 +40,6 @@ function Dashboard({ user, onRefresh, loading }) {
         <LoadingSpinner message="Loading profile..." />
       ) : (
         <div className="grid gap-4">
-          {/* Profile Card */}
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 bg-blue-100 rounded-2xl flex items-center justify-center">
@@ -76,7 +75,6 @@ function Dashboard({ user, onRefresh, loading }) {
             </div>
           </div>
 
-          {/* Raw API Response Preview */}
           <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
             <h3 className="text-lg font-semibold text-slate-900 mb-4">Raw API Response</h3>
             <pre className="bg-slate-900 text-slate-100 rounded-xl p-4 overflow-x-auto text-xs leading-relaxed">

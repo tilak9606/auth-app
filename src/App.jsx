@@ -22,7 +22,6 @@ function App() {
     clearMessages,
   } = useAuth()
 
-  // Auto-redirect based on auth state
   useEffect(() => {
     if (!initializing) {
       if (isAuthenticated) {
@@ -33,7 +32,6 @@ function App() {
     }
   }, [isAuthenticated, initializing, currentPage])
 
-  // Handle login with redirect
   const handleLogin = async (formData) => {
     const result = await login(formData)
     if (result.success) {
@@ -41,17 +39,14 @@ function App() {
     }
   }
 
-  // Handle register (stays on register page, shows success)
   const handleRegister = async (formData) => {
     const result = await register(formData)
     if (result.success) {
-      // Optional: auto-redirect to login after 2 seconds
       setTimeout(() => setCurrentPage('login'), 2000)
     }
     return result
   }
 
-  // Handle logout with redirect
   const handleLogout = async () => {
     const result = await logout()
     if (result.success) {
@@ -59,7 +54,6 @@ function App() {
     }
   }
 
-  // Show loading while checking auth
   if (initializing) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
@@ -68,7 +62,6 @@ function App() {
     )
   }
 
-  // Render current page
   const renderPage = () => {
     switch (currentPage) {
       case 'register':

@@ -80,7 +80,6 @@ export function useAuth() {
       const response = await fetch(`${API_BASE}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // NO credentials: 'include' — CORS wildcard blocks it
         body: JSON.stringify(formData),
       })
 
@@ -125,8 +124,7 @@ export function useAuth() {
     try {
       const response = await fetch(`${API_BASE}/logout`, {
         method: 'POST',
-        headers: getHeaders(false), // Send auth header, no Content-Type needed
-        // NO credentials: 'include'
+        headers: getHeaders(false), 
       })
 
       const result = await response.json()
@@ -174,7 +172,6 @@ export function useAuth() {
 
       if (!response.ok) {
         if (response.status === 401) {
-          // Token expired or invalid
           setToken(null)
           setUser(null)
           setIsAuthenticated(false)
